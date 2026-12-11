@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#072c35"><meta name="description" content="Északi-sarki Ajándékfelhő - oktatási demó, kizárólag kitalált adatokkal.">
+  <title>Északi-sarki Ajándékfelhő • Küldetésirányítás</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="snow glow1" aria-hidden="true"></div><div class="snow glow2" aria-hidden="true"></div>
+  <header class="topbar wrap"><div class="brand"><span class="brand-icon" aria-hidden="true">❄</span><span>NORTH POLE <strong>CLOUD OPS</strong></span></div><div class="pill"><span class="live-dot"></span> Demóüzem • 2026</div></header>
+  <main class="wrap">
+    <section class="hero"><div class="eyebrow">🎄 AZ ÉSZAKI-SARKI AJÁNDÉKGYÁR FELHŐKÖZPONTJA</div><h1>Az ajándékok útja.<br><em>Felhőben követve.</em></h1><p>A manók központi szállítmánykövetője. A megjelenített információk kitalált oktatási adatok.</p><div class="hero-actions"><a href="#csomagok" class="primary-link">Ajándékok megtekintése <span aria-hidden="true">→</span></a><span class="tiny">HTTPS • GitHub Pages • JSON • CI/CD</span></div></section>
+    <section class="metrics" aria-label="Összesített mutatók"><article class="metric"><span class="metric-label">📦 Összes ajándék</span><strong id="totalCount">—</strong><small>nyilvántartott tétel</small></article><article class="metric"><span class="metric-label">🛷 Úton</span><strong id="onRoadCount">—</strong><small>szánnal kézbesítés alatt</small></article><article class="metric"><span class="metric-label">✅ Kézbesítve</span><strong id="deliveredCount">—</strong><small>sikeresen megérkezett</small></article></section>
+    <section class="card" id="csomagok"><div class="sectionhead"><div><div class="eyebrow">KÜLDETÉSIRÁNYÍTÁS</div><h2>Ajándékstátusz</h2><p>Szűrje az adatokat, és ellenőrizze a csomagok útját.</p></div><button id="refreshBtn" class="soft-btn" type="button">↻ Frissítés</button></div><div class="filters"><label>Keresés<input id="searchInput" type="search" placeholder="Azonosító, cél, ajándék..."></label><label>Állapot<select id="statusFilter"><option value="">Minden állapot</option><option value="erkezett">Beérkezett</option><option value="csomagolas">Csomagolás</option><option value="szanra_var">Szánra vár</option><option value="uton">Úton</option><option value="kezbesitve">Kézbesítve</option></select></label><button id="exportBtn" type="button" class="soft-btn">⬇ JSON export</button></div><div class="table-scroll"><table><thead><tr><th>Azonosító</th><th>Célállomás</th><th>Ajándék</th><th>Állapot</th><th>Utoljára módosítva</th></tr></thead><tbody id="tableBody"><tr><td colspan="5">Betöltés…</td></tr></tbody></table></div><p id="statusMessage" class="status-msg" role="status" aria-live="polite"></p></section>
+    <footer><span>🎁 Északi-sarki Ajándékgyár • oktatási projekt</span><span>Nem használ valódi gyermekadatokat. Nincs felhasználói bejelentkezés.</span></footer>
+  </main>
+</body>
+</html>

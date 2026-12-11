@@ -1,0 +1,50 @@
+[
+  {
+    "id": "AJ-2026-001",
+    "cel": "Hófalu",
+    "ajandek": "Kutató robot",
+    "status": "erkezett",
+    "frissitve": "2026-12-01",
+    "felelos": "Pihe manó"
+  },
+  {
+    "id": "AJ-2026-002",
+    "cel": "Fenyőváros",
+    "ajandek": "Építőkockák",
+    "status": "csomagolas",
+    "frissitve": "2026-12-02",
+    "felelos": "Zúzmara manó"
+  },
+  {
+    "id": "AJ-2026-003",
+    "cel": "Csillagliget",
+    "ajandek": "Távcső",
+    "status": "szanra_var",
+    "frissitve": "2026-12-03",
+    "felelos": "Fahéj manó"
+  },
+  {
+    "id": "AJ-2026-004",
+    "cel": "Mézeskalácsfalva",
+    "ajandek": "Mesekönyv",
+    "status": "uton",
+    "frissitve": "2026-12-04",
+    "felelos": "Csengő manó"
+  },
+  {
+    "id": "AJ-2026-005",
+    "cel": "Hópehelypart",
+    "ajandek": "Sakk-készlet",
+    "status": "kezbesitve",
+    "frissitve": "2026-12-05",
+    "felelos": "Csillám manó"
+  },
+  {
+    "id": "AJ-2026-006",
+    "cel": "Tobozhegy",
+    "ajandek": "Társasjáték",
+    "status": "csomagolas",
+    "frissitve": "2026-12-06",
+    "felelos": "Gyömbér manó"
+  }
+]
