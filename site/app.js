@@ -4,8 +4,17 @@ let ajandekok = [];
 const $ = (selector) => document.querySelector(selector);
 function safeText(value) { return String(value ?? ""); }
 function drawTable() {
+  const search = $("#searchInput").value.trim().toLocaleLowerCase("hu");
+  const selectedStatus = $("#statusFilter").value;
+
   // FELADAT 4: a két szűrőt itt kell majd ténylegesen működésbe hozni.
-  const filtered = ajandekok; // TODO: searchInput és statusFilter szerinti .filter()
+  const filtered = ajandekok.filter(gift => {
+  const text = [gift.id, gift.cel, gift.ajandek, gift.felelos]
+    .join(" ").toLocaleLowerCase("hu");
+  return (!search || text.includes(search)) &&
+         (!selectedStatus || gift.status === selectedStatus);
+  });
+ // TODO: searchInput és statusFilter szerinti .filter()
   const body = $("#tableBody");
   body.replaceChildren();
   for (const gift of filtered) {
@@ -30,8 +39,26 @@ async function loadGifts() {
     ajandekok=data;drawTable();
   } catch(e) { $("#statusMessage").textContent=`Adatbetöltési hiba: ${e.message}`; }
 }
+
+function downloadJSON() {
+  const blob = new Blob([JSON.stringify(ajandekok, null, 2)],
+    {type: "application/json;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ajandekok-mentes.json";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
+}
+
+
 window.addEventListener("DOMContentLoaded",()=>{
   $("#refreshBtn").addEventListener("click",loadGifts);
+  $("#searchInput").addEventListener("input", drawTable);
+  $("#statusFilter").addEventListener("change", drawTable);
+  $("#exportBtn").addEventListener("click", downloadJSON);
   // TODO (4. modul): addEventListener input/change → drawTable()
   // TODO (4. modul): exportBtn esemény JSON-letöltéshez
   loadGifts();
