@@ -1,7 +1,7 @@
 # Karácsonyi felhőlabor – projektnapló
 
 ## Azonosító és linkek
-- GitHub repository URL:
+- GitHub repository URL: https://czifragergo.github.io/eszaki-sark-felho/
 - Élő GitHub Pages oldal:
 - Mentési mappa elérhetősége (csak jogosultsággal):
 
