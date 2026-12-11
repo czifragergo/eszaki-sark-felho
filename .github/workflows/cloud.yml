@@ -1,45 +1,54 @@
 name: Eszaki-sark CI-CD
+
 on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
 
+# A tesztnek nincs szüksége közzétételi engedélyre.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: "pages-${{ github.ref }}"
+  cancel-in-progress: false
 
 jobs:
   validate:
-    name: Adatok és fájlok ellenőrzése
+    name: Adatok, JavaScript és tesztek
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: JSON validálás
         run: python tools/validate.py
       - name: Weboldal fájlellenőrzés
         run: python tools/check_html.py
+      - name: Automatikus Python egységtesztek
+        run: python -m unittest discover -s tests -v
+      - name: JavaScript szintaxis
+        run: node --check site/app.js
 
   deploy:
     name: GitHub Pages publikálás
     needs: validate
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: './site'
       - name: Publikálás
